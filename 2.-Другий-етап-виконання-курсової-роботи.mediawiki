@@ -1,0 +1,104 @@
+==Функціональні вимоги==
+* Дані
+** Впорядкування Даних
+*Інтерфейс
+** Створення сайту
+***Реєстрація
+***Зручність у використанні
+==Нефункціональні вимоги==
+*Функціональність
+*Модифікованість
+
+==Опис даних з якими працює програма==
+1) Json файли з інформацією про текстове повідомлення
+ {'channel': 'CGPFTLZ1R',
+ 'client_msg_id': 'ab88dd2a-6cb3-4b61-a32a-e67e612f9b1e',
+ 'event_ts': '1552432177.000200',
+ 'team': 'TGPUZPTNZ',
+ 'text': 'hello',
+ 'ts': '1552432177.000200',
+ 'type': 'message',
+ 'user': 'UGPJ52Q84'}
+2) Json файл зі списком каналів
+ {'channels': [{'created': 1551800977,
+               'creator': 'UGPJ52Q84',
+               'id': 'CGNSTHE0Y',
+               'is_archived': False,
+               'is_channel': True,
+               'is_general': True,
+               'is_member': False,
+               'is_mpim': False,
+               'is_org_shared': False,
+               'is_private': False,
+               'is_shared': False,
+               'members': ['UGPJ52Q84', 'UGQMM8XM5'],
+               ...
+              {'created': 1552324304,
+               'creator': 'UGPJ52Q84',
+               'id': 'CGUUREYS0',
+               'is_archived': False,
+               'is_channel': True,
+               'is_general': False,
+               'is_member': False,
+               'is_mpim': False,
+               'is_org_shared': False,
+               'is_private': False,
+               'is_shared': False,
+               'members': ['UGPJ52Q84'],
+               'name': 'show_it',
+                ...
+3) Json з описом визначеного каналу
+  {'channel': {'created': 1551800977,
+             'creator': 'UGPJ52Q84',
+             'id': 'CGNSTHE0Y',
+             'is_archived': False,
+             'is_channel': True,
+             'is_general': True,
+             'is_member': False,
+             'is_mpim': False,
+             'is_org_shared': False,
+             'is_private': False,
+             'is_read_only': False,
+             'is_shared': False,
+             'members': ['UGPJ52Q84', 'UGQMM8XM5'],
+             'name': 'general',
+             'name_normalized': 'general',
+             'previous_names': [],
+             'purpose': {'creator': 'UGPJ52Q84',
+                         'last_set': 1551800977,
+                         'value': 'This channel is for workspace-wide '
+                                  'communication and announcements. All '
+                                  'members are in this channel.'},
+             'topic': {'creator': 'UGPJ52Q84',
+                       'last_set': 1551800977,
+                       'value': 'Company-wide announcements and work-based '
+                                'matters'},
+             'unlinked': 0},...
+
+<br/>4) ...
+----
+
+
+==Опис можливостей модулів, пакунків модулів, бібліотек, що використовуються в програмі==
+
+===Бібліотеки===
+*json - робота із JSON об'єктами
+**loads()- зчитує JSON file
+**dump() - дозволяє записувати в JSON файл
+*os - робота з операційною системою
+**os.environ.get() - для отримання Token який зберігається в системі
+*slackclient - робота зі Slack Api
+** SlackClient() - приймає Bot_Token як аргумент
+...(буде доповнюватись)
+
+===Модулі===
+* SlackClient - модуль для роботи зі Slack API
+** rtm_read() - для отримання поточних подій
+** api_call() - для отримання інформації по вихначеному запиті
+*starterbot - для запуску моніторингу нової інформації
+**parse_bot_commands() - для фільтру подій на текстові повідомлення
+*errors - для виявлення помилок та виконання подальших дій
+----
+*У папці site:
+** backend - будуть розташовані файл для бекенду сайту
+** frontend - будуть розташовані файли для інтерфецсу сайту
